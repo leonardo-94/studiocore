@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111317">
+<meta name="theme-color" content="#0e0f12">
 <meta name="description" content="StudioCore: agenda, clienti, incassi e spese per liberi professionisti. Realizzato da AutoCore AI.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>StudioCore · AutoCore AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, precise work tool for a solo professional; money shown plainly
    IDEA: the pocket appointment book of a busy studio: day page with hanging times, ledger at the back
@@ -157,6 +157,128 @@ textarea.f{min-height:76px;resize:vertical}
 }
 @media(min-width:1300px){.list{columns:2;column-gap:0}.list .li{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+/* ===== Stile premium (v5): carta avorio, grafite profonda, oro champagne, titoli in serif ===== */
+:root{--bg:light-dark(#f4f1eb,#0b0c0f);--card:light-dark(#fffdf9,#15171c);--ink:light-dark(#16171b,#efebe3);--mut:light-dark(#6d6a64,#9d9990);--line:light-dark(rgba(40,32,18,.09),rgba(255,255,255,.075));--soft:light-dark(#f2eee6,#1c1f25);--goldt:light-dark(#8a641f,#e6c672);--band:#0e0f12;--serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;--sh:0 1px 2px rgba(40,30,10,.05),0 8px 24px -12px rgba(40,30,10,.18);--sh2:0 2px 4px rgba(40,30,10,.06),0 18px 40px -18px rgba(40,30,10,.32);--ring:0 0 0 4px rgba(221,179,82,.2)}
+body{background:var(--bg) radial-gradient(1100px 420px at 50% -260px,rgba(221,179,82,.13),transparent 70%) no-repeat fixed;letter-spacing:-.005em}
+::selection{background:rgba(221,179,82,.35)}
+/* intestazione */
+.top{background:rgba(14,15,18,.9);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);box-shadow:none;border-bottom:1px solid rgba(221,179,82,.2);min-height:64px}
+.brand b{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.015em}
+.brand b em{font-style:italic;font-weight:500;padding-right:2px}
+.brand span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#a89f8c;margin-top:3px;font-weight:600}
+.ib,.pbtn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,background .2s}
+.ib:hover,.pbtn:hover{border-color:rgba(221,179,82,.6);background:rgba(221,179,82,.08)}
+/* tipografia */
+h1{font-family:var(--serif);font-weight:500;font-size:34px;letter-spacing:-.025em;line-height:1.05}
+h2{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.015em;margin:32px 0 12px}
+.sub{font-size:15px;margin-top:8px}
+/* striscia della settimana */
+.day{border:1px solid var(--line);box-shadow:var(--sh);border-radius:16px;min-height:70px;padding:9px 0 7px;transition:transform .15s,box-shadow .2s}
+.day:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.day span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.day b{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25}
+.day.td{border-color:rgba(221,179,82,.7)}
+.day.on{background:linear-gradient(170deg,#23252c,#0e0f12);border-color:#0e0f12;box-shadow:0 10px 24px -10px rgba(14,15,18,.6),inset 0 -3px 0 #DDB352}
+.nav{border:1px solid var(--line);box-shadow:var(--sh);height:70px;color:var(--mut)}
+.mnav button{border:1px solid var(--line);box-shadow:var(--sh);color:var(--mut)}
+.mnav b{font-family:var(--serif);font-weight:500;font-size:20px}
+/* appuntamenti: linea del tempo */
+.sched{gap:14px}
+.tm{padding-top:16px}.tm b{font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:-.01em}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.ap .card{position:relative;padding-left:22px}
+.ap .card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.row h3,.card h3{font-size:16.5px;letter-spacing:-.01em}
+.amt{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.chip{font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 11px;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.chip.ok{border-color:light-dark(rgba(13,115,86,.18),rgba(86,212,168,.2))}.chip.due{border-color:light-dark(rgba(176,64,12,.16),rgba(255,159,112,.2))}
+.sm{background:transparent;border:1px solid var(--line);border-radius:11px;transition:background .2s,border-color .2s}
+.sm:hover{background:var(--soft);border-color:rgba(221,179,82,.5)}
+.pri,.btn.pri,.sm.pri{background:var(--grad);border:1px solid #b8892e;color:#1a1304;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -8px rgba(150,105,25,.7)}
+.pri:hover,.sm.pri:hover{filter:brightness(1.05);background:var(--grad)}
+.empty{border:1px dashed rgba(221,179,82,.45);border-radius:20px;background:var(--card)}
+.empty b{font-family:var(--serif);font-weight:500;font-size:20px}
+/* numeri chiave */
+.kpis{gap:12px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.kpi span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.kpi b{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;display:block;margin-top:4px}
+.hero{background:radial-gradient(520px 260px at 100% 0%,rgba(221,179,82,.26),transparent 65%),radial-gradient(400px 200px at 0% 120%,rgba(221,179,82,.10),transparent 70%),linear-gradient(160deg,#1c1e24,#0c0d10);border:1px solid rgba(221,179,82,.25);border-radius:24px;padding:24px;box-shadow:0 20px 40px -22px rgba(14,15,18,.7)}
+.hero span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#bfb6a3}
+.hero b{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;margin-top:6px}
+.hero p{color:#b8b2a6}
+/* elenchi */
+.list{border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.li{padding:14px 18px;transition:background .15s}
+.li:hover{background:var(--soft)}
+.li .tx b,.li .tx>span:first-child{letter-spacing:-.01em}
+.av{background:light-dark(linear-gradient(145deg,#f8eed6,#ecd9a8),linear-gradient(145deg,#2b2516,#1d1a12));color:light-dark(#6e4f14,#ebcb78);border:1px solid light-dark(rgba(184,137,46,.3),rgba(221,179,82,.25));font-family:var(--serif);font-weight:600;font-size:15px;width:42px;height:42px}
+.search{border:1px solid var(--line);box-shadow:var(--sh);border-radius:16px;min-height:52px;padding-left:46px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a08a5c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") no-repeat 16px 50%}
+.search:focus,.f:focus{outline:none;border-color:#DDB352;box-shadow:var(--ring)}
+.bar i,.meter i{background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.col .pr i{border-radius:6px 6px 2px 2px}
+/* barra in basso (telefono): sospesa e traslucida */
+.tabs{left:max(12px,calc(50% - 308px));right:max(12px,calc(50% - 308px));bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:24px;padding:6px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 14px 40px -12px rgba(20,15,5,.35)}
+.tabs button{border-radius:18px;font-size:11.5px;letter-spacing:.01em;transition:background .2s,color .2s}
+.tabs .on{background:var(--soft)}
+.fab{bottom:calc(96px + env(safe-area-inset-bottom));border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -10px rgba(150,105,25,.65);font-weight:300;transition:transform .2s}
+.fab:hover{transform:translateY(-2px) rotate(90deg)}
+/* schede e moduli */
+.scrim{background:rgba(8,9,12,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{border-radius:28px 28px 0 0;box-shadow:0 -20px 60px -20px rgba(0,0,0,.4)}
+.shh h2{font-size:26px}
+.x{border:1px solid var(--line);background:transparent;color:var(--mut)}
+label{font-size:13px;color:var(--mut);letter-spacing:.01em}
+.f{border:1px solid var(--line);background:light-dark(#faf8f3,#101216);border-radius:13px;transition:border-color .2s,box-shadow .2s}
+.btn{border-radius:15px;border:1px solid var(--line);background:var(--soft)}
+.opt{border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);border-radius:16px;transition:border-color .2s}
+.opt:hover{border-color:rgba(221,179,82,.6)}
+.toast{border:1px solid rgba(221,179,82,.3);border-radius:16px}
+/* firma AutoCore */
+.foot{background:linear-gradient(160deg,#1a1c21,#0e0f12);border:1px solid rgba(221,179,82,.18);border-radius:18px;margin-top:44px;padding:16px;letter-spacing:.02em}
+/* schermata di benvenuto e scelta professione */
+.ob{background:radial-gradient(900px 520px at 90% -10%,rgba(221,179,82,.2),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(221,179,82,.09),transparent 60%),#0b0c0f;padding:28px 20px 48px}
+.ob .logo{height:54px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:40px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#d9bd76}
+.eyebrow::before{content:"";width:28px;height:1px;background:#DDB352}
+.ob h1.obt{margin-top:12px;font-size:clamp(46px,13vw,76px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.ob h1.obt span{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.ob .lead{font-family:var(--serif);font-size:clamp(20px,5vw,26px);line-height:1.3;color:#f2ede3;margin:14px 0 0;max-width:30ch;font-weight:400}
+.ob p{color:#a9a396}
+.pgrid{gap:12px;margin-top:26px}
+.pgrid button{position:relative;min-height:96px;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));padding:16px 34px 16px 16px;font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:-.01em;line-height:1.2;transition:transform .2s,border-color .2s,background .2s}
+.pgrid button::after{content:"→";position:absolute;right:14px;top:14px;color:#DDB352;font-family:Manrope,system-ui,sans-serif;opacity:.55;transition:opacity .2s,transform .2s}
+.pgrid button small{font-family:Manrope,system-ui,sans-serif;color:#958f84;font-size:12.5px;letter-spacing:0;margin-top:6px;line-height:1.35}
+.pgrid button:hover,.pgrid button:focus-visible{border-color:rgba(221,179,82,.7);background:linear-gradient(160deg,rgba(221,179,82,.12),rgba(221,179,82,.03));transform:translateY(-2px)}
+.pgrid button:hover::after{opacity:1;transform:translateX(3px)}
+.pgrid button.cur{border-color:#DDB352;box-shadow:inset 0 0 0 1px #DDB352,0 12px 30px -16px rgba(221,179,82,.6)}
+.obback{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.ob .demo{color:#8a857b;margin-top:18px}
+@media(min-width:600px){.kpi b{font-size:28px}}
+/* computer e tablet: menu laterale scuro */
+@media(min-width:900px){
+ .top{padding:10px 32px}
+ .tabs{left:0;right:auto;bottom:0;top:64px;width:236px;border-radius:0;border:0;border-right:1px solid rgba(255,255,255,.06);background:var(--band);padding:26px 14px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tabs::before{content:"MENU";font-size:10.5px;letter-spacing:.2em;font-weight:700;color:#6f6a60;padding:0 14px 10px}
+ .tabs button{color:#9d998f;font-size:15px;border-radius:13px;position:relative}
+ .tabs button:hover{color:#fff;background:rgba(255,255,255,.04)}
+ .tabs button.on{background:rgba(221,179,82,.11);color:#fff}
+ .tabs button.on::before{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+ .tabs .on svg{color:#E9C871}
+ h1{font-size:46px}
+ main{padding-top:40px}
+ .fab{bottom:40px;width:64px;height:64px}
+ .day{min-height:78px}.day b{font-size:24px}.nav{height:78px}
+ .card:hover{box-shadow:var(--sh2)}
+ .kpi{padding:20px}.kpi b{font-size:32px}
+ .hero{padding:32px}
+ .sheet{border-radius:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+ .ob{padding:40px 48px 60px}
+ .pgrid button{min-height:118px}
+}
+@media(max-width:400px){h1{font-size:30px}.tm b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -192,8 +314,9 @@ textarea.f{min-height:76px;resize:vertical}
 
 <section class="ob" id="ob"><div class="in">
   <div class="obtop"><svg class="logo" viewBox="88 268 1374 418" role="img" aria-label="AutoCore AI"><use href="#aclogo" x="88" y="268" width="1374" height="418"/></svg><button type="button" class="obback" id="obBack">&larr; Torna all'app</button></div>
-  <h1 style="font-size:clamp(40px,11vw,56px)">Studio<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Core</span></h1>
-  <p style="font-size:19px;color:#fff;margin-top:6px">Agenda, incassi e spese in un'unica app per liberi professionisti.</p>
+  <p class="eyebrow">Il gestionale per liberi professionisti</p>
+  <h1 class="obt">Studio<span>Core</span></h1>
+  <p class="lead">Agenda, clienti, incassi e spese. Tutto il tuo studio, in un'unica app.</p>
   <p>Scegli il tuo lavoro: adatto termini, servizi e categorie di spesa. Potrai cambiarlo quando vuoi dalle impostazioni.</p>
   <div class="pgrid" id="pgrid"></div>
   <p class="demo" id="obNote">Per farti provare subito l'app carico alcuni clienti e appuntamenti di esempio.</p>
