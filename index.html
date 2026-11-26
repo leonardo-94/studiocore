@@ -129,6 +129,33 @@ textarea.f{min-height:76px;resize:vertical}
 :focus-visible{outline:3px solid #DDB352;outline-offset:2px}
 .demo{font-size:13px;color:var(--mut);margin-top:6px}
 @media(max-width:400px){.bar{grid-template-columns:84px minmax(0,1fr) 76px}.ap{grid-template-columns:50px minmax(0,1fr)}.tm b{font-size:17px}h1{font-size:28px}}
+.pbtn{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #33363d;background:#1b1e23;color:#fff;display:flex;align-items:center;gap:8px;cursor:pointer;flex:none;font-weight:700;font-size:14px}
+.pbtn svg{width:18px;height:18px}.pbtn span{display:none}
+.brand{cursor:pointer}
+.obtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.obback{display:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #33363d;background:#1b1e23;color:#fff;font-weight:700;cursor:pointer}
+.ob.app .obback{display:inline-flex;align-items:center;gap:6px}
+.pgrid button.cur{border-color:#DDB352;box-shadow:inset 0 0 0 1px #DDB352}
+.pgrid button.cur small::after{content:" · in uso";color:#E9C871}
+@media(min-width:600px){.pbtn span{display:inline}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* computer e tablet in orizzontale: menu laterale e contenuto largo */
+@media(min-width:900px){
+ .top{padding:10px 32px}
+ .tabs{top:64px;bottom:0;right:auto;width:236px;display:flex;flex-direction:column;gap:4px;padding:22px 14px;border-top:0;border-right:1px solid var(--line)}
+ .tabs button{grid-auto-flow:column;grid-template-columns:24px auto;justify-content:start;justify-items:start;align-items:center;gap:12px;padding:10px 14px;font-size:15px;min-height:50px;width:100%}
+ .tabs button.on{background:var(--soft)}
+ main{max-width:none;margin:0 0 0 236px;padding:30px max(40px,calc((100vw - 236px - 1040px)/2)) 70px}
+ .fab{right:40px;bottom:40px}
+ .toast{bottom:40px;left:calc(50% + 118px)}
+ .sheet{top:50%;bottom:auto;left:50%;right:auto;width:min(580px,calc(100vw - 48px));border-radius:24px;max-height:88vh;padding:8px 24px 24px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s ease,opacity .2s,visibility .2s}
+ .open .sheet{transform:translate(-50%,-50%);opacity:1}
+ .grab{display:none}
+ .ob .in{max-width:1000px}
+ .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .chart{height:240px}
+ .bar{grid-template-columns:180px minmax(0,1fr) 110px}
+}
+@media(min-width:1300px){.list{columns:2;column-gap:0}.list .li{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 </style>
 </head>
@@ -137,6 +164,7 @@ textarea.f{min-height:76px;resize:vertical}
 <header class="top">
   <div class="brand"><b>Studio<em>Core</em></b><span id="biz"></span></div>
   <svg class="logo" viewBox="88 268 1374 418" role="img" aria-label="AutoCore AI"><use href="#aclogo" x="88" y="268" width="1374" height="418"/></svg>
+  <button class="pbtn" id="profBtn" type="button" aria-label="Cambia professione" title="Cambia professione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Professione</span></button>
   <button class="ib" id="setBtn" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -163,12 +191,12 @@ textarea.f{min-height:76px;resize:vertical}
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastU">Annulla</button></div>
 
 <section class="ob" id="ob"><div class="in">
-  <svg class="logo" viewBox="88 268 1374 418" role="img" aria-label="AutoCore AI"><use href="#aclogo" x="88" y="268" width="1374" height="418"/></svg>
+  <div class="obtop"><svg class="logo" viewBox="88 268 1374 418" role="img" aria-label="AutoCore AI"><use href="#aclogo" x="88" y="268" width="1374" height="418"/></svg><button type="button" class="obback" id="obBack">&larr; Torna all'app</button></div>
   <h1 style="font-size:clamp(40px,11vw,56px)">Studio<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Core</span></h1>
   <p style="font-size:19px;color:#fff;margin-top:6px">Agenda, incassi e spese in un'unica app per liberi professionisti.</p>
   <p>Scegli il tuo lavoro: adatto termini, servizi e categorie di spesa. Potrai cambiarlo quando vuoi dalle impostazioni.</p>
   <div class="pgrid" id="pgrid"></div>
-  <p class="demo">Per farti provare subito l'app carico alcuni clienti e appuntamenti di esempio.</p>
+  <p class="demo" id="obNote">Per farti provare subito l'app carico alcuni clienti e appuntamenti di esempio.</p>
 </div></section>
 
 <script>
@@ -228,7 +256,7 @@ function seed(k){
  const comm=[];
  if(p.agent){[['Alfa Distribuzione S.r.l.',8],['Beta Food S.p.A.',6],['Gamma Casa S.r.l.',10]].forEach(([mn,pc],i)=>{for(let m=8;m>=1;m--){const per=shiftM(ymOf(t),-m);const sold=Math.round((9000+((m*7+i*13)%9)*1300)*(i===1?1.4:1)/10)*10;const on=shiftM(per,2)+'-'+pad(12+i*4);const ok=m>=2&&on<=t;
   comm.push({id:uid(),mandante:mn,period:per,sold,perc:pc,amount:Math.round(sold*pc)/100,paid:ok,paidOn:ok?on:'',method:ok?'Bonifico':'',note:''})}})}
- S={prof:k,biz:'',clients,appts,ex,comm,set:{coef:p.coef,ali:5,inps:p.inps,enas:8.5},sel:t,tab:'agenda',month:ymOf(t)};
+ S={prof:k,biz:'',clients,appts,ex,comm,set:{coef:p.coef,ali:5,inps:p.inps,enas:8.5},sel:t,tab:'agenda',month:ymOf(t),demo:true};
  save();
 }
 
@@ -341,11 +369,11 @@ function render(){if(!S){openOb();return}
  save()}
 
 let onSub=null;
-function sheet(title,html,fn){$('#shT').textContent=title;$('#shB').innerHTML=html;onSub=fn;$('#shw').classList.add('open');setTimeout(()=>{const f=$('#shB [autofocus]');if(f)f.focus()},260)}
-function closeSheet(){$('#shw').classList.remove('open');onSub=null}
-$('#scrim').onclick=closeSheet;$('#shX').onclick=closeSheet;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#sheet').addEventListener('submit',e=>{e.preventDefault();if(onSub){const r=onSub(new FormData(e.target),e.submitter);if(r!==false){closeSheet();render()}}});
+function sheet(title,html,fn){$('#shT').textContent=title;$('#shB').innerHTML=html;onSub=fn;if(!$('#shw').classList.contains('open'))history.pushState({m:'sheet',tab:S&&S.tab},'');$('#shw').classList.add('open');setTimeout(()=>{const f=$('#shB [autofocus]');if(f)f.focus()},260)}
+function closeSheet(daIndietro){if(!$('#shw').classList.contains('open'))return;$('#shw').classList.remove('open');onSub=null;if(daIndietro!==true&&history.state&&history.state.m==='sheet')history.back()}
+$('#scrim').onclick=()=>closeSheet();$('#shX').onclick=()=>closeSheet();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#shw').classList.contains('open'))closeSheet();else if(S&&$('#ob').classList.contains('on'))closeOb()}});
+$('#sheet').addEventListener('submit',e=>{e.preventDefault();if(onSub){const prima=S;const r=onSub(new FormData(e.target),e.submitter);if(S===prima&&S)S.demo=false;if(r!==false){closeSheet();render()}}});
 
 let tm=null,undoFn=null;
 function toast(msg,undo){$('#toastT').textContent=msg;undoFn=undo||null;$('#toastU').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
@@ -456,11 +484,21 @@ function setForm(){sheet('Impostazioni',`<label for="sb">Nome dell'attività (co
   if(v==='wipe'){const old=S;S={...S,clients:[],appts:[],ex:[],comm:[]};toast('Dati svuotati',()=>{S=old});return}
   S.biz=String(fd.get('biz')||'').trim();const np=fd.get('prof'),op=P();let coef=Number(fd.get('coef'))||78,inps=Number(fd.get('inps'))||0;if(np!==S.prof&&PROF[np]){if(coef===op.coef)coef=PROF[np].coef;if(inps===op.inps)inps=PROF[np].inps}S.prof=np;S.set={coef,ali:Number(fd.get('ali'))||5,inps,enas:fd.get('enas')!==null?(Number(fd.get('enas'))||0):(S.set.enas??8.5)};toast('Impostazioni salvate')})}
 
-function openOb(){$('#pgrid').innerHTML=Object.entries(PROF).map(([k,p])=>`<button type="button" data-prof="${k}">${esc(p.l)}<small>${esc(p.services.map(s=>s.n).slice(0,2).join(', '))}</small></button>`).join('');$('#ob').classList.add('on')}
+function openOb(){const daApp=!!S;$('#pgrid').innerHTML=Object.entries(PROF).map(([k,p])=>`<button type="button" data-prof="${k}"${daApp&&S.prof===k?' class="cur"':''}>${esc(p.l)}<small>${esc(p.services.map(s=>s.n).slice(0,2).join(', '))}</small></button>`).join('');
+ $('#obNote').textContent=!daApp?"Per farti provare subito l'app carico alcuni clienti e appuntamenti di esempio.":S.demo?"Scegliendo un'altra professione carico i suoi clienti e appuntamenti di esempio.":"Cambia solo la professione: i tuoi clienti, appuntamenti e incassi restano.";
+ $('#ob').classList.toggle('app',daApp);if(daApp&&!$('#ob').classList.contains('on'))history.pushState({m:'ob',tab:S.tab},'');$('#ob').classList.add('on');$('#ob').scrollTop=0}
+function closeOb(daIndietro){if(!$('#ob').classList.contains('on'))return;$('#ob').classList.remove('on');if(daIndietro!==true&&history.state&&history.state.m==='ob')history.back()}
+function scegliProf(k){
+ if(!S||S.demo){seed(k)}
+ else if(k!==S.prof){const op=P(),np=PROF[k];if(S.set.coef===op.coef)S.set.coef=np.coef;if(S.set.inps===op.inps)S.set.inps=np.inps;S.prof=k;toast('Professione cambiata: i tuoi dati restano')}
+ closeOb();render();window.scrollTo(0,0)}
+$('#obBack').onclick=()=>closeOb();
+$('#profBtn').onclick=()=>{if(S)openOb()};
+$('.brand').onclick=()=>{if(S)openOb()};
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-day],[data-wk],[data-m],[data-pay],[data-eap],[data-cl],[data-eex],[data-ecm],[data-prof]');if(!t)return;const d=t.dataset;
- if(d.prof){seed(d.prof);$('#ob').classList.remove('on');render();return}
- if(d.tab){S.tab=d.tab;if(d.tab!=='agenda')S.month=S.month||ymOf(today());render();window.scrollTo(0,0)}
+ if(d.prof){scegliProf(d.prof);return}
+ if(d.tab){if(d.tab!==S.tab)history.pushState({tab:d.tab},'');S.tab=d.tab;if(d.tab!=='agenda')S.month=S.month||ymOf(today());render();window.scrollTo(0,0)}
  else if(d.day){S.sel=d.day;render()}
  else if(d.wk){S.sel=addD(S.sel,Number(d.wk));render()}
  else if(d.m){S.month=shiftM(S.month,Number(d.m));render()}
@@ -473,6 +511,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
 $('#fab').onclick=()=>{if(S.tab==='provvigioni')commForm();else if(S.tab==='clienti')clForm();else if(S.tab==='spese')exForm();else apForm()};
 $('#setBtn').onclick=()=>{if(S)setForm()};
 
+// Tasto "indietro" (telefono e browser): chiude la finestra aperta, poi torna alla sezione precedente
+history.replaceState({tab:S?S.tab:'agenda'},'');
+window.addEventListener('popstate',e=>{
+ if($('#shw').classList.contains('open')){closeSheet(true);return}
+ if(S&&$('#ob').classList.contains('on')){closeOb(true);return}
+ const t=e.state&&e.state.tab;
+ if(S&&t&&t!==S.tab&&V[t]){S.tab=t;render();window.scrollTo(0,0)}
+});
 render();
 if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
 }
