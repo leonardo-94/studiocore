@@ -1,5 +1,5 @@
 // StudioCore – service worker: rende l'app installabile e utilizzabile anche offline
-const CACHE = 'studiocore-v3';
+const CACHE = 'studiocore-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg'];
 
 self.addEventListener('install', e => {
