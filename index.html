@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="StudioCore">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>StudioCore · AutoCore AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@ textarea.f{min-height:76px;resize:vertical}
 <nav class="tabs" id="tabs">
   <button data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda</button>
   <button data-tab="clienti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg><span id="tabCl">Clienti</span></button>
-  <button data-tab="incassi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg>Incassi</button>
+  <button data-tab="incassi" id="tabInc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg><span id="tabIncL">Incassi</span></button>
   <button data-tab="spese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Spese</button>
   <button data-tab="riepilogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Riepilogo</button>
 </nav>
@@ -191,7 +191,7 @@ const longDate=s=>{const t=today();const w=pd(s).toLocaleDateString('it-IT',{wee
 const shortDate=s=>pd(s).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
 const WD=['dom','lun','mar','mer','gio','ven','sab'];
 const METHODS=['Contanti','POS','Bonifico','Satispay'];
-const GEN_CATS=['Affitto studio','Materiali','Software e abbonamenti','Formazione','Trasporti','Commercialista','Telefono e internet','Altro'];
+const GEN_CATS=['Carburante e auto','Pedaggi e parcheggi','Pranzi e rappresentanza','Campionari','Affitto studio','Materiali','Software e abbonamenti','Formazione','Trasporti','Commercialista','Telefono e internet','Altro'];
 
 const PROF={
  psicologo:{l:'Psicologo / Psicoterapeuta',t:'paziente',tp:'Pazienti',coef:78,inps:10,services:[{n:'Seduta individuale',dur:50,price:60},{n:'Primo colloquio',dur:60,price:70},{n:'Seduta di coppia',dur:75,price:90}],ex:[['Affitto stanza studio','Affitto studio',450],['Supervisione clinica','Formazione',120],['Piattaforma videochiamate','Software e abbonamenti',15]]},
@@ -200,12 +200,13 @@ const PROF={
  estetista:{l:'Estetista',t:'cliente',tp:'Clienti',coef:67,inps:24,services:[{n:'Trattamento viso',dur:60,price:55},{n:'Manicure semipermanente',dur:45,price:28},{n:'Epilazione gambe',dur:40,price:30}],ex:[['Affitto cabina','Affitto studio',380],['Prodotti e smalti','Materiali',140],['Corso aggiornamento','Formazione',90]]},
  fotografo:{l:'Fotografo',t:'cliente',tp:'Clienti',coef:78,inps:26.07,services:[{n:'Servizio ritratto',dur:90,price:150},{n:'Shooting prodotto',dur:120,price:220},{n:'Servizio evento',dur:240,price:450}],ex:[['Adobe Creative Cloud','Software e abbonamenti',30],['Carburante trasferte','Trasporti',70],['Schede di memoria','Materiali',45]]},
  consulente:{l:'Consulente / Coach',t:'cliente',tp:'Clienti',coef:78,inps:26.07,services:[{n:'Consulenza',dur:60,price:80},{n:'Sessione di coaching',dur:60,price:70},{n:'Pacchetto analisi',dur:120,price:180}],ex:[['Coworking','Affitto studio',180],['CRM e calendario','Software e abbonamenti',25],['Treno per clienti','Trasporti',55]]},
+ agente:{l:'Agente di commercio',t:'cliente',tp:'Clienti',coef:62,inps:24.48,agent:true,services:[{n:'Visita cliente',dur:60,price:0},{n:'Presentazione catalogo',dur:90,price:0},{n:'Raccolta ordine',dur:45,price:0}],ex:[['Carburante','Carburante e auto',230],['Pedaggi autostradali','Pedaggi e parcheggi',85],['Pranzo con cliente','Pranzi e rappresentanza',60]]},
  altro:{l:'Altro libero professionista',t:'cliente',tp:'Clienti',coef:78,inps:26.07,services:[{n:'Appuntamento',dur:60,price:50},{n:'Primo incontro',dur:30,price:0}],ex:[['Affitto studio','Affitto studio',300],['Software','Software e abbonamenti',20],['Commercialista','Commercialista',60]]}
 };
 
 const KEY='studiocore-v1';
 let S=null;
-try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}
+try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j);S.comm=S.comm||[];S.set.enas=S.set.enas??8.5}}catch(e){S=null}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>PROF[S.prof]||PROF.altro;
 const cl=id=>S.clients.find(c=>c.id===id);
@@ -214,7 +215,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 function seed(k){
  const p=PROF[k];const t=today();
- const names=[['Giulia Ferri','347 123 4567'],['Marco Bellini','338 987 6543'],['Sara Conti','320 555 1234'],['Luca Moretti','340 222 3344'],['Elena Ricci','393 666 7788'],['Davide Gallo','331 777 8899'],['Chiara Esposito','366 444 1122']];
+ const names=p.agent?[['Ferramenta Bellini','347 123 4567'],['Bar Centrale','338 987 6543'],['Market Conti','320 555 1234'],['Ottica Moretti','340 222 3344'],['Farmacia Ricci','393 666 7788'],['Edil Gallo','331 777 8899'],['Profumeria Esposito','366 444 1122']]:[['Giulia Ferri','347 123 4567'],['Marco Bellini','338 987 6543'],['Sara Conti','320 555 1234'],['Luca Moretti','340 222 3344'],['Elena Ricci','393 666 7788'],['Davide Gallo','331 777 8899'],['Chiara Esposito','366 444 1122']];
  const clients=names.map(([n,ph])=>({id:uid(),name:n,phone:ph,note:''}));
  const appts=[];
  for(let d=-190;d<=12;d++){const day=addD(t,d);const wd=pd(day).getDay();if(wd===0)continue;
@@ -224,12 +225,22 @@ function seed(k){
    appts.push({id:uid(),client:c.id,service:sv.n,date:day,time:pad(9+i*3+(Math.abs(d)%2))+':00',dur:sv.dur,price:sv.price,paid,method:paid?METHODS[(i+Math.abs(d))%3]:'',paidOn:paid?day:'',note:''})}}
  const ex=[];
  for(let m=0;m<5;m++){p.ex.forEach(([desc,cat,amt],i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-m);d.setDate(3+i*8);const s=ds(d);if(s<=t)ex.push({id:uid(),date:s,desc,cat,amount:amt,photo:''})})}
- S={prof:k,biz:'',clients,appts,ex,set:{coef:p.coef,ali:5,inps:p.inps},sel:t,tab:'agenda',month:ymOf(t)};
+ const comm=[];
+ if(p.agent){[['Alfa Distribuzione S.r.l.',8],['Beta Food S.p.A.',6],['Gamma Casa S.r.l.',10]].forEach(([mn,pc],i)=>{for(let m=8;m>=1;m--){const per=shiftM(ymOf(t),-m);const sold=Math.round((9000+((m*7+i*13)%9)*1300)*(i===1?1.4:1)/10)*10;const on=shiftM(per,2)+'-'+pad(12+i*4);const ok=m>=2&&on<=t;
+  comm.push({id:uid(),mandante:mn,period:per,sold,perc:pc,amount:Math.round(sold*pc)/100,paid:ok,paidOn:ok?on:'',method:ok?'Bonifico':'',note:''})}})}
+ S={prof:k,biz:'',clients,appts,ex,comm,set:{coef:p.coef,ali:5,inps:p.inps,enas:8.5},sel:t,tab:'agenda',month:ymOf(t)};
  save();
 }
 
 function tax(inc){const r=inc*S.set.coef/100;const c=r*S.set.inps/100;const i=Math.max(0,r-c)*S.set.ali/100;return{r,c,i,tot:c+i}}
-const incMonth=ym=>S.appts.filter(a=>a.paid&&ymOf(a.paidOn||a.date)===ym).reduce((s,a)=>s+Number(a.price),0);
+const sum=(arr,f)=>arr.reduce((s,x)=>s+(Number(f(x))||0),0);
+const isAg=()=>!!P().agent;
+const enasOf=c=>Number(c.amount)*(Number(S.set.enas)||0)/100;
+const commMonth=ym=>S.comm.filter(c=>c.paid&&ymOf(c.paidOn)===ym);
+const commDue=()=>S.comm.filter(c=>!c.paid).sort((a,b)=>a.period.localeCompare(b.period));
+const apIncMonth=ym=>S.appts.filter(a=>a.paid&&ymOf(a.paidOn||a.date)===ym).reduce((s,a)=>s+Number(a.price),0);
+const incMonth=ym=>apIncMonth(ym)+sum(commMonth(ym),c=>c.amount);
+const enasMonth=ym=>sum(commMonth(ym),enasOf);
 const exMonth=ym=>S.ex.filter(e=>ymOf(e.date)===ym).reduce((s,e)=>s+Number(e.amount),0);
 const owed=()=>S.appts.filter(a=>!a.paid&&a.date<=today()&&Number(a.price)>0).sort((a,b)=>a.date.localeCompare(b.date));
 const empty=(t,s)=>`<div class="empty"><b>${t}</b>${s}</div>`;
@@ -243,7 +254,7 @@ function apRow(a,showDate){const c=cl(a.client);const due=!a.paid&&a.date<=today
  return `<li class="ap"><div class="tm"><b>${esc(a.time)}</b><span>${showDate?esc(shortDate(a.date)):esc(addMin(a.time,a.dur))}</span></div><div class="card">
  <div class="row"><div><h3>${esc(c?c.name:'Senza nome')}</h3><p>${esc(a.service)} · ${esc(a.dur)} min</p></div><div class="amt">${eur(a.price)}</div></div>
  ${a.note?`<p class="note">${esc(a.note)}</p>`:''}
- <div class="row acts"><span class="chip ${a.paid?'ok':due?'due':''}">${a.paid?'Pagato · '+esc(a.method):due?'Da incassare':'In programma'}</span>
+ <div class="row acts"><span class="chip ${a.paid?'ok':due?'due':''}">${a.paid?'Pagato · '+esc(a.method):due?'Da incassare':a.date<today()?'Svolto':'In programma'}</span>
  <span class="btns">${!a.paid&&Number(a.price)>0?`<button type="button" class="sm pri" data-pay="${esc(a.id)}">Incassa</button>`:''}${c&&c.phone&&a.date>=today()?`<a class="sm" href="${esc(wa(c,a))}" target="_blank" rel="noopener">Promemoria</a>`:''}<button type="button" class="sm" data-eap="${esc(a.id)}">Modifica</button></span></div></div></li>`}
 
 const V={};
@@ -257,12 +268,13 @@ V.agenda=()=>{const sel=S.sel;const start=addD(sel,-((pd(sel).getDay()+6)%7));
   return `<button type="button" class="day${d===sel?' on':''}${d===today()?' td':''}" data-day="${d}"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i>${'•'.repeat(Math.min(n,3))}</i></button>`}).join('')}</div><button type="button" class="nav" data-wk="7" aria-label="Settimana successiva">›</button></div>
  ${sel!==today()?`<button type="button" class="link" data-day="${today()}">← Torna a oggi</button>`:''}
  <ol class="sched">${list.map(a=>apRow(a)).join('')||'<li>'+empty('Giornata libera','Tocca + per aggiungere un appuntamento.')+'</li>'}</ol>
- ${due.length?`<button type="button" class="card" data-tab="incassi" style="width:100%;margin-top:18px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${due.length} appuntamenti da incassare</b><br><span class="sub" style="font-size:14px">Totale ${eur(due.reduce((s,a)=>s+Number(a.price),0))}</span></span><span class="chip due">Vedi</span></button>`:''}`};
+ ${due.length?`<button type="button" class="card" data-tab="incassi" style="width:100%;margin-top:18px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${due.length} appuntamenti da incassare</b><br><span class="sub" style="font-size:14px">Totale ${eur(due.reduce((s,a)=>s+Number(a.price),0))}</span></span><span class="chip due">Vedi</span></button>`:''}
+ ${isAg()&&commDue().length?`<button type="button" class="card" data-tab="provvigioni" style="width:100%;margin-top:12px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${commDue().length} provvigioni da incassare</b><br><span class="sub" style="font-size:14px">Totale ${eur(sum(commDue(),c=>c.amount))}</span></span><span class="chip due">Vedi</span></button>`:''}`};
 
 let q='';
 const clientStats=id=>{const ap=S.appts.filter(a=>a.client===id);return{n:ap.filter(a=>a.date<=today()).length,paid:ap.filter(a=>a.paid).reduce((s,a)=>s+Number(a.price),0),due:ap.filter(a=>!a.paid&&a.date<=today()).reduce((s,a)=>s+Number(a.price),0),next:ap.filter(a=>a.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0]}};
 function clList(){const f=S.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
- return f.length?`<div class="list">${f.map(c=>{const st=clientStats(c.id);return `<button type="button" class="li" data-cl="${esc(c.id)}"><span class="av">${esc(initials(c.name))}</span><span class="tx"><b>${esc(c.name)}</b><p>${st.next?'Prossimo: '+esc(shortDate(st.next.date))+' '+esc(st.next.time):st.n+' appuntamenti'}</p></span>${st.due?`<span class="chip due">${eur0(st.due)}</span>`:`<span class="amt" style="font-size:15px">${eur0(st.paid)}</span>`}</button>`}).join('')}</div>`:empty('Nessun risultato','Prova con un altro nome o aggiungine uno con +.')}
+ return f.length?`<div class="list">${f.map(c=>{const st=clientStats(c.id);return `<button type="button" class="li" data-cl="${esc(c.id)}"><span class="av">${esc(initials(c.name))}</span><span class="tx"><b>${esc(c.name)}</b><p>${st.next?'Prossimo: '+esc(shortDate(st.next.date))+' '+esc(st.next.time):st.n+' appuntamenti'}</p></span>${st.due?`<span class="chip due">${eur0(st.due)}</span>`:isAg()?`<span class="chip">${st.n} visite</span>`:`<span class="amt" style="font-size:15px">${eur0(st.paid)}</span>`}</button>`}).join('')}</div>`:empty('Nessun risultato','Prova con un altro nome o aggiungine uno con +.')}
 V.clienti=()=>`<h1>${esc(P().tp)}</h1><p class="sub">${S.clients.length} in rubrica</p><input class="search" id="q" type="search" placeholder="Cerca per nome o telefono" value="${esc(q)}" autocomplete="off"><div id="clist" style="margin-top:12px">${clList()}</div>`;
 
 const mnav=()=>`<div class="mnav"><button type="button" data-m="-1" aria-label="Mese precedente">‹</button><b>${esc(mLabel(S.month))}</b><button type="button" data-m="1" aria-label="Mese successivo">›</button></div>`;
@@ -284,12 +296,27 @@ V.spese=()=>{const ym=S.month;const list=S.ex.filter(e=>ymOf(e.date)===ym).sort(
  ${cats.length?`<h2>Per categoria</h2>${barsHTML(cats)}`:''}
  <h2>Movimenti</h2>${list.length?`<div class="list">${list.map(e=>`<button type="button" class="li" data-eex="${esc(e.id)}">${e.photo?`<img class="thumb" src="${esc(e.photo)}" alt="">`:`<span class="av">${esc(initials(e.cat))}</span>`}<span class="tx"><b>${esc(e.desc)}</b><p>${esc(shortDate(e.date))} · ${esc(e.cat)}</p></span><span class="amt" style="font-size:15px">${eur(e.amount)}</span></button>`).join('')}</div>`:empty('Nessuna spesa','Tocca + per registrarne una, anche con la foto dello scontrino.')}`};
 
-V.riepilogo=()=>{const ym=S.month;const inc=incMonth(ym),ex=exMonth(ym),tx=tax(inc);const free=inc-ex-tx.tot;
+function commRow(c){const net=Number(c.amount)-enasOf(c);
+ return `<button type="button" class="li" data-ecm="${esc(c.id)}"><span class="av">${esc(initials(c.mandante))}</span><span class="tx"><b>${esc(c.mandante)}</b><p>${esc(cap(mLabel(c.period)))} · venduto ${eur0(c.sold)} × ${esc(c.perc)}%${c.paid?'<br>Incassata il '+esc(shortDate(c.paidOn))+' · netto '+eur(net):''}</p></span><span style="text-align:right;display:grid;gap:4px;justify-items:end"><span class="amt" style="font-size:15px">${eur(c.amount)}</span><span class="chip ${c.paid?'ok':'due'}" style="font-size:12px">${c.paid?'Incassata':'Da incassare'}</span></span></button>`}
+V.provvigioni=()=>{const ym=S.month;const paid=commMonth(ym).sort((a,b)=>b.paidOn.localeCompare(a.paidOn));
+ const gross=sum(paid,c=>c.amount),en=sum(paid,enasOf),due=commDue(),dueT=sum(due,c=>c.amount);
+ const y=ym.slice(0,4);const yr=S.comm.filter(c=>c.paid&&c.paidOn.startsWith(y));
+ const byM=[...new Set(yr.map(c=>c.mandante))].map(m=>[m,sum(yr.filter(c=>c.mandante===m),c=>c.amount)]).sort((a,b)=>b[1]-a[1]);
+ const other=owed();
+ return `<h1>Provvigioni</h1><p class="sub">Tenute separate dagli altri incassi, mandante per mandante</p>${mnav()}
+ <div class="kpis"><div class="kpi"><span>Incassate nel mese (lordo)</span><b>${eur0(gross)}</b></div><div class="kpi"><span>Netto ricevuto</span><b>${eur0(gross-en)}</b></div><div class="kpi"><span>Enasarco trattenuto (${esc(S.set.enas)}%)</span><b>${eur0(en)}</b></div><div class="kpi"><span>Maturate da incassare</span><b style="color:var(--due)">${eur0(dueT)}</b></div></div>
+ <h2>Da incassare</h2>${due.length?`<div class="list">${due.map(commRow).join('')}</div>`:empty('Nessuna provvigione in sospeso','Tocca + per registrare una provvigione maturata.')}
+ ${byM.length?`<h2>Incassate nel ${esc(y)} per mandante</h2>${barsHTML(byM)}`:''}
+ <h2>Incassate a ${esc(mLabel(ym).split(' ')[0])}</h2>${paid.length?`<div class="list">${paid.map(commRow).join('')}</div>`:empty('Nessuna provvigione incassata','In questo mese non risultano accrediti dai mandanti.')}
+ ${other.length?`<h2>Altri incassi da riscuotere</h2><ol class="sched" style="margin:0">${other.map(a=>apRow(a,true)).join('')}</ol>`:''}`};
+
+V.riepilogo=()=>{const ym=S.month;const inc=incMonth(ym),ex=exMonth(ym),tx=tax(inc),en=enasMonth(ym),pv=sum(commMonth(ym),c=>c.amount);const free=inc-en-ex-tx.tot;const toGet=sum(owed(),a=>a.price)+(isAg()?sum(commDue(),c=>c.amount):0);
  const months=[...Array(6)].map((_,i)=>shiftM(ym,i-5));const data=months.map(m=>[m,incMonth(m),exMonth(m)]);const max=Math.max(1,...data.flatMap(d=>[d[1],d[2]]));
- const y=ym.slice(0,4);const yInc=S.appts.filter(a=>a.paid&&(a.paidOn||a.date).startsWith(y)).reduce((s,a)=>s+Number(a.price),0);const yt=tax(yInc);
+ const y=ym.slice(0,4);const yComm=S.comm.filter(c=>c.paid&&c.paidOn.startsWith(y));const yInc=S.appts.filter(a=>a.paid&&(a.paidOn||a.date).startsWith(y)).reduce((s,a)=>s+Number(a.price),0)+sum(yComm,c=>c.amount);const yEn=sum(yComm,enasOf);const yt=tax(yInc);
  return `<h1>Riepilogo</h1>${mnav()}
- <div class="hero"><span>Puoi spendere davvero</span><b>${eur0(free)}</b><p>Incassato ${eur0(inc)} − spese ${eur0(ex)} − tasse e contributi da accantonare ${eur0(tx.tot)}</p></div>
- <div class="kpis"><div class="kpi"><span>Incassato</span><b>${eur0(inc)}</b></div><div class="kpi"><span>Spese</span><b>${eur0(ex)}</b></div><div class="kpi"><span>Da accantonare</span><b style="color:var(--goldt)">${eur0(tx.tot)}</b></div><div class="kpi"><span>Da riscuotere</span><b style="color:var(--due)">${eur0(owed().reduce((s,a)=>s+Number(a.price),0))}</b></div></div>
+ <div class="hero"><span>Puoi spendere davvero</span><b>${eur0(free)}</b><p>Incassato ${eur0(inc)}${en?' − Enasarco '+eur0(en):''} − spese ${eur0(ex)} − tasse e contributi da accantonare ${eur0(tx.tot)}</p></div>
+ <div class="kpis"><div class="kpi"><span>Incassato</span><b>${eur0(inc)}</b></div><div class="kpi"><span>Spese</span><b>${eur0(ex)}</b></div><div class="kpi"><span>Da accantonare</span><b style="color:var(--goldt)">${eur0(tx.tot)}</b></div><div class="kpi"><span>${isAg()?'Da incassare':'Da riscuotere'}</span><b style="color:var(--due)">${eur0(toGet)}</b></div></div>
+ ${isAg()?`<div class="card" style="margin-top:10px;display:grid;gap:8px"><div class="row"><span>di cui provvigioni</span><b class="amt">${eur0(pv)}</b></div><div class="row"><span>di cui altri incassi</span><b class="amt">${eur0(inc-pv)}</b></div><div class="row"><span>Enasarco trattenuto dai mandanti</span><b class="amt">${eur0(en)}</b></div></div>`:''}
  <h2>Ultimi 6 mesi</h2><div class="card"><div class="chart">${data.map(([m,a,b])=>`<div class="col"><div class="pr"><i class="a" style="height:${(a/max*100).toFixed(1)}%" title="Incassi ${eur0(a)}"></i><i class="b" style="height:${(b/max*100).toFixed(1)}%" title="Spese ${eur0(b)}"></i></div><span>${esc(mLabel(m,true).replace('.',''))}</span></div>`).join('')}</div><div class="legend"><span><i style="background:var(--grad)"></i>Incassi</span><span><i style="background:var(--mut);opacity:.45"></i>Spese</span></div></div>
  <h2>Tasse ${esc(y)} (regime forfettario)</h2><div class="card">
  <div class="row"><span>Incassato nell'anno</span><b class="amt">${eur0(yInc)}</b></div>
@@ -297,17 +324,19 @@ V.riepilogo=()=>{const ym=S.month;const inc=incMonth(ym),ex=exMonth(ym),tx=tax(i
  <p class="note" style="margin:0">${(yInc/85000*100).toFixed(0)}% della soglia di 85.000 € del forfettario</p>
  <div class="bars" style="margin-top:16px">
  <div class="row"><span>Reddito imponibile (${esc(S.set.coef)}%)</span><b class="amt">${eur0(yt.r)}</b></div>
- <div class="row"><span>Contributi stimati (${esc(S.set.inps)}%)</span><b class="amt">${eur0(yt.c)}</b></div>
+ ${isAg()?`<div class="row"><span>Enasarco già trattenuto</span><b class="amt">${eur0(yEn)}</b></div>`:''}<div class="row"><span>Contributi INPS stimati (${esc(S.set.inps)}%)</span><b class="amt">${eur0(yt.c)}</b></div>
  <div class="row"><span>Imposta sostitutiva (${esc(S.set.ali)}%)</span><b class="amt">${eur0(yt.i)}</b></div>
  <div class="row" style="border-top:1px solid var(--line);padding-top:10px"><b>Totale da accantonare</b><b class="amt" style="color:var(--goldt)">${eur0(yt.tot)}</b></div></div>
  <p class="note">Stima indicativa: coefficiente, aliquota e contributi si cambiano dalle impostazioni. Verifica sempre con il tuo commercialista.</p></div>`};
 
 function render(){if(!S){openOb();return}
+ if(isAg()&&S.tab==='incassi')S.tab='provvigioni';if(!isAg()&&S.tab==='provvigioni')S.tab='incassi';
+ $('#tabInc').dataset.tab=isAg()?'provvigioni':'incassi';$('#tabIncL').textContent=isAg()?'Provvigioni':'Incassi';
  $('#view').innerHTML=V[S.tab]()+`<div class="foot"><svg class="logo" viewBox="88 268 1374 418" role="img" aria-label="AutoCore AI"><use href="#aclogo" x="88" y="268" width="1374" height="418"/></svg><span>StudioCore · realizzato da AutoCore AI</span></div>`;
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
  $('#tabCl').textContent=P().tp;
  $('#biz').textContent=S.biz||P().l;
- $('#fab').style.display=['agenda','clienti','spese'].includes(S.tab)?'':'none';
+ $('#fab').style.display=['agenda','clienti','spese','provvigioni'].includes(S.tab)?'':'none';
  if(S.tab==='clienti'){const i=$('#q');i.oninput=()=>{q=i.value;$('#clist').innerHTML=clList()}}
  save()}
 
@@ -363,7 +392,7 @@ function clForm(c){const isNew=!c;c=c||{name:'',phone:'',note:''};
 
 function clDetail(c){const st=clientStats(c.id);const ap=S.appts.filter(a=>a.client===c.id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,12);
  sheet(c.name,`<p class="sub" style="margin:0">${c.phone?esc(c.phone):'Nessun telefono'}</p>${c.note?`<p class="note">${esc(c.note)}</p>`:''}
- <div class="kpis"><div class="kpi"><span>Appuntamenti</span><b>${st.n}</b></div><div class="kpi"><span>Incassato</span><b>${eur0(st.paid)}</b></div>${st.due?`<div class="kpi" style="grid-column:1/-1"><span>Da riscuotere</span><b style="color:var(--due)">${eur(st.due)}</b></div>`:''}</div>
+ <div class="kpis"><div class="kpi"><span>${isAg()?'Visite svolte':'Appuntamenti'}</span><b>${st.n}</b></div>${isAg()?`<div class="kpi"><span>Prossima visita</span><b style="font-size:20px">${st.next?esc(shortDate(st.next.date)):'—'}</b></div>`:`<div class="kpi"><span>Incassato</span><b>${eur0(st.paid)}</b></div>`}${st.due?`<div class="kpi" style="grid-column:1/-1"><span>Da riscuotere</span><b style="color:var(--due)">${eur(st.due)}</b></div>`:''}</div>
  <h2 style="font-size:17px">Storico</h2>${ap.length?`<div class="list">${ap.map(a=>`<div class="li" style="cursor:default"><span class="tx"><b>${esc(shortDate(a.date))} · ${esc(a.time)}</b><p>${esc(a.service)}</p></span><span class="chip ${a.paid?'ok':a.date<=today()?'due':''}">${a.paid?eur0(a.price):a.date<=today()?'Da incassare':'In programma'}</span></div>`).join('')}</div>`:empty('Nessun appuntamento','')}
  <div class="bar2"><button type="submit" class="btn" value="edit">Modifica</button><button type="submit" class="btn pri" value="new">Nuovo appuntamento</button></div>`,
  (fd,sub)=>{const v=sub&&sub.value;setTimeout(()=>v==='edit'?clForm(c):apForm(null,c.id),280)})}
@@ -385,11 +414,38 @@ function exForm(e){const isNew=!e;e=e||{date:today(),desc:'',cat:GEN_CATS[0],amo
  $('#eph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;photo=await shrink(f);$('#epv').innerHTML=photo?'<img alt="Scontrino" style="max-width:100%;max-height:220px;border-radius:12px">':'';const im=$('#epv img');if(im)im.src=photo};
 }
 
+function commForm(c){const isNew=!c;const last=S.comm[S.comm.length-1];
+ c=c||{mandante:last?last.mandante:'',period:shiftM(ymOf(today()),-1),sold:'',perc:last?last.perc:8,amount:'',paid:false,paidOn:'',method:'Bonifico',note:''};
+ const mands=[...new Set(S.comm.map(x=>x.mandante))];
+ sheet(isNew?'Nuova provvigione':'Provvigione',`<label for="cm">Mandante (azienda)</label><input class="f" id="cm" name="mandante" list="mlist" value="${esc(c.mandante)}" placeholder="Es. Alfa Distribuzione S.r.l." autocomplete="off"><datalist id="mlist">${mands.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
+ <label for="cpe">Periodo di riferimento</label><input class="f" id="cpe" name="period" type="month" value="${esc(c.period)}">
+ <div class="g2"><div><label for="cso">Venduto (€)</label><input class="f" id="cso" name="sold" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(c.sold)}"></div><div><label for="cpc">Provvigione (%)</label><input class="f" id="cpc" name="perc" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="${esc(c.perc)}"></div></div>
+ <label for="cam">Importo provvigione (€)</label><input class="f" id="cam" name="amount" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(c.amount)}">
+ <p class="note" id="cnet"></p>
+ <label for="cst">Stato</label><select class="f" id="cst" name="paid">${opt('0','Maturata, da incassare',c.paid?'1':'0')}${opt('1','Incassata',c.paid?'1':'0')}</select>
+ <div id="cpaid"${c.paid?'':' hidden'}><div class="g2"><div><label for="cpo">Incassata il</label><input class="f" id="cpo" name="paidOn" type="date" value="${esc(c.paidOn||today())}"></div><div><label for="cme">Metodo</label><select class="f" id="cme" name="method">${['Bonifico','RiBa','Assegno','Altro'].map(m=>opt(m,m,c.method||'Bonifico')).join('')}</select></div></div></div>
+ <label for="cnt">Note</label><textarea class="f" id="cnt" name="note" placeholder="Es. estratto conto trimestrale, n. fattura">${esc(c.note)}</textarea>
+ <div class="bar2">${!isNew?'<button type="submit" class="btn del" value="del">Elimina</button>':''}${!isNew&&!c.paid?'<button type="submit" class="btn" value="pay">Segna incassata oggi</button>':''}<button type="submit" class="btn pri" value="ok">Salva</button></div>`,
+ (fd,sub)=>{const v=sub&&sub.value;
+  if(v==='del'){const i=S.comm.indexOf(c);S.comm.splice(i,1);toast('Provvigione eliminata',()=>S.comm.splice(i,0,c));return}
+  const mn=String(fd.get('mandante')||'').trim(),amt=Number(fd.get('amount'));if(!mn||!amt){toast('Inserisci mandante e importo');return false}
+  const paid=v==='pay'||fd.get('paid')==='1';
+  Object.assign(c,{mandante:mn,period:fd.get('period')||shiftM(ymOf(today()),-1),sold:Number(fd.get('sold'))||0,perc:Number(fd.get('perc'))||0,amount:amt,paid,paidOn:paid?(v==='pay'?today():fd.get('paidOn')||today()):'',method:paid?(fd.get('method')||'Bonifico'):'',note:String(fd.get('note')||'').trim()});
+  if(isNew){c.id=uid();S.comm.push(c)}if(paid)S.month=ymOf(c.paidOn);toast(paid?'Provvigione incassata · '+eur(c.amount):'Provvigione salvata')});
+ const so=$('#cso'),pc=$('#cpc'),am=$('#cam'),st=$('#cst');
+ const net=()=>{const a=Number(am.value)||0;$('#cnet').textContent=a?'Enasarco '+S.set.enas+'%: '+eur(a*S.set.enas/100)+' · netto accreditato '+eur(a-a*S.set.enas/100):''};
+ const calc=()=>{const a=(Number(so.value)||0)*(Number(pc.value)||0)/100;if(so.value)am.value=a.toFixed(2);net()};
+ so.oninput=calc;pc.oninput=calc;am.oninput=net;net();
+ st.onchange=()=>{$('#cpaid').hidden=st.value!=='1'};
+ $('#cm').onchange=e=>{const prev=S.comm.filter(x=>x.mandante===e.target.value).pop();if(prev){pc.value=prev.perc;calc()}};
+}
+
 function setForm(){sheet('Impostazioni',`<label for="sb">Nome dell'attività (compare nei promemoria)</label><input class="f" id="sb" name="biz" value="${esc(S.biz)}" placeholder="Es. Studio Rossi">
  <label for="sp">Professione</label><select class="f" id="sp" name="prof">${Object.entries(PROF).map(([k,p])=>opt(k,p.l,S.prof)).join('')}</select>
  <h2 style="font-size:17px">Calcolo tasse (forfettario)</h2>
  <div class="g2"><div><label for="sc">Coefficiente (%)</label><input class="f" id="sc" name="coef" type="number" min="1" max="100" value="${esc(S.set.coef)}"></div><div><label for="sa">Imposta sostitutiva</label><select class="f" id="sa" name="ali">${opt(5,'5% (primi 5 anni)',S.set.ali)}${opt(15,'15%',S.set.ali)}</select></div></div>
  <label for="si">Contributi previdenziali (% sul reddito)</label><input class="f" id="si" name="inps" type="number" min="0" max="60" step="0.01" value="${esc(S.set.inps)}">
+ ${isAg()?`<label for="se">Enasarco: quota a carico dell'agente (% sulle provvigioni)</label><input class="f" id="se" name="enas" type="number" min="0" max="30" step="0.01" value="${esc(S.set.enas)}">`:''}
  <p class="note">Valori di partenza indicativi per la professione scelta: gestione separata INPS, cassa di categoria o artigiani/commercianti cambiano molto. Inserisci i tuoi.</p>
  <h2 style="font-size:17px">Dati</h2>
  <div class="bar2" style="margin-top:6px"><button type="submit" class="btn" value="copy">Copia backup</button><button type="submit" class="btn" value="demo">Ricarica dati di esempio</button><button type="submit" class="btn del" value="wipe">Svuota tutto</button></div>
@@ -397,12 +453,12 @@ function setForm(){sheet('Impostazioni',`<label for="sb">Nome dell'attività (co
  (fd,sub)=>{const v=sub&&sub.value;
   if(v==='copy'){const t=JSON.stringify({...S,ex:S.ex.map(e=>({...e,photo:e.photo?'[foto]':''}))});try{navigator.clipboard.writeText(t).then(()=>toast('Backup copiato negli appunti'),()=>toast('Copia non consentita in questa finestra'))}catch(e){toast('Copia non consentita in questa finestra')}return false}
   if(v==='demo'){const old=S;seed(S.prof);S.biz=old.biz;toast('Dati di esempio ricaricati',()=>{S=old});return}
-  if(v==='wipe'){const old=S;S={...S,clients:[],appts:[],ex:[]};toast('Dati svuotati',()=>{S=old});return}
-  S.biz=String(fd.get('biz')||'').trim();S.prof=fd.get('prof');S.set={coef:Number(fd.get('coef'))||78,ali:Number(fd.get('ali'))||5,inps:Number(fd.get('inps'))||0};toast('Impostazioni salvate')})}
+  if(v==='wipe'){const old=S;S={...S,clients:[],appts:[],ex:[],comm:[]};toast('Dati svuotati',()=>{S=old});return}
+  S.biz=String(fd.get('biz')||'').trim();const np=fd.get('prof'),op=P();let coef=Number(fd.get('coef'))||78,inps=Number(fd.get('inps'))||0;if(np!==S.prof&&PROF[np]){if(coef===op.coef)coef=PROF[np].coef;if(inps===op.inps)inps=PROF[np].inps}S.prof=np;S.set={coef,ali:Number(fd.get('ali'))||5,inps,enas:fd.get('enas')!==null?(Number(fd.get('enas'))||0):(S.set.enas??8.5)};toast('Impostazioni salvate')})}
 
 function openOb(){$('#pgrid').innerHTML=Object.entries(PROF).map(([k,p])=>`<button type="button" data-prof="${k}">${esc(p.l)}<small>${esc(p.services.map(s=>s.n).slice(0,2).join(', '))}</small></button>`).join('');$('#ob').classList.add('on')}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-day],[data-wk],[data-m],[data-pay],[data-eap],[data-cl],[data-eex],[data-prof]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-day],[data-wk],[data-m],[data-pay],[data-eap],[data-cl],[data-eex],[data-ecm],[data-prof]');if(!t)return;const d=t.dataset;
  if(d.prof){seed(d.prof);$('#ob').classList.remove('on');render();return}
  if(d.tab){S.tab=d.tab;if(d.tab!=='agenda')S.month=S.month||ymOf(today());render();window.scrollTo(0,0)}
  else if(d.day){S.sel=d.day;render()}
@@ -412,8 +468,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
  else if(d.eap){const a=S.appts.find(x=>x.id===d.eap);if(a)apForm(a)}
  else if(d.cl){const c=cl(d.cl);if(c)clDetail(c)}
  else if(d.eex){const x=S.ex.find(y=>y.id===d.eex);if(x)exForm(x)}
+ else if(d.ecm){const x=S.comm.find(y=>y.id===d.ecm);if(x)commForm(x)}
 });
-$('#fab').onclick=()=>{if(S.tab==='clienti')clForm();else if(S.tab==='spese')exForm();else apForm()};
+$('#fab').onclick=()=>{if(S.tab==='provvigioni')commForm();else if(S.tab==='clienti')clForm();else if(S.tab==='spese')exForm();else apForm()};
 $('#setBtn').onclick=()=>{if(S)setForm()};
 
 render();

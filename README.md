@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo/autocore-ai-logo.svg" alt="AutoCore AI" width="320">
+  <img src="autocore-ai-logo.svg" alt="AutoCore AI" width="320">
 </p>
 
 <h1 align="center">StudioCore</h1>
@@ -11,16 +11,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/2-agenda.png" alt="Agenda" width="200">
-  <img src="docs/screenshots/4-incassi.png" alt="Incassi" width="200">
-  <img src="docs/screenshots/5-riepilogo.png" alt="Riepilogo" width="200">
+  <img src="2-agenda.png" alt="Agenda" width="200">
+  <img src="4-incassi.png" alt="Incassi" width="200">
+  <img src="5-riepilogo.png" alt="Riepilogo" width="200">
+  <img src="6-provvigioni-agenti.png" alt="Provvigioni agenti" width="200">
 </p>
 
 ---
 
 ## Cos'è
 
-StudioCore è una web app installabile (PWA) per chi lavora in proprio e gestisce appuntamenti: psicologi, personal trainer, fisioterapisti, estetiste, fotografi, consulenti e altri liberi professionisti.
+StudioCore è una web app installabile (PWA) per chi lavora in proprio e gestisce appuntamenti: psicologi, personal trainer, fisioterapisti, estetiste, fotografi, consulenti, **agenti di commercio** e altri liberi professionisti.
 Al primo avvio si sceglie la professione e l'app adatta termini ("pazienti", "allievi", "clienti"), servizi, prezzi e categorie di spesa.
 
 ## Funzioni
@@ -30,23 +31,22 @@ Al primo avvio si sceglie la professione e l'app adatta termini ("pazienti", "al
 - **Incassi**: registrazione con un tocco (contanti, POS, bonifico, Satispay), crediti da riscuotere, totali per metodo di pagamento
 - **Spese**: categorie e foto dello scontrino
 - **Riepilogo**: quanto puoi spendere davvero, andamento degli ultimi 6 mesi, stima di tasse e contributi del regime forfettario, soglia degli 85.000 €
+- **Provvigioni (profilo Agente di commercio)**: sezione separata dagli altri incassi, con mandanti, periodo, venduto × percentuale, trattenuta Enasarco e netto accreditato, provvigioni maturate e incassate e totali per mandante
 - **Annulla** su ogni eliminazione, dati di esempio per le demo
 - **Offline e installabile** su iPhone, iPad e Android
 
 ## Struttura del progetto
 
-```
-studiocore/
-├── index.html              # L'app completa (HTML, CSS e JavaScript)
-├── manifest.webmanifest    # Nome, colori e icone per l'installazione
-├── sw.js                   # Service worker: installazione e uso offline
-├── icons/                  # Icone dell'app (Android, iOS, browser)
-├── logo/                   # Logo AutoCore AI
-├── docs/screenshots/       # Anteprime per questo README
-├── .nojekyll               # Fa servire i file a GitHub Pages così come sono
-├── LICENSE
-└── README.md
-```
+Tutti i file stanno nella cartella principale, senza sottocartelle: si caricano su GitHub trascinandoli in un'unica volta.
+
+| File | A cosa serve |
+|---|---|
+| `index.html` | L'app completa (HTML, CSS e JavaScript) |
+| `manifest.webmanifest` | Nome, colori e icone per l'installazione |
+| `sw.js` | Service worker: installazione e uso offline |
+| `icon-*.png`, `apple-touch-icon.png`, `favicon.svg` | Icone dell'app |
+| `autocore-ai-logo.svg` | Logo AutoCore AI |
+| `1-…6-*.png` | Schermate per questo README |
 
 Non servono build, dipendenze o server: sono file statici.
 
@@ -116,7 +116,7 @@ Poi vai su `http://localhost:8000`. Aprendo `index.html` con doppio clic l'app f
 
 - I dati sono salvati **solo sul dispositivo** (localStorage). Non ci sono account né sincronizzazione.
 - I promemoria WhatsApp vanno inviati a mano. Quelli automatici richiedono l'API WhatsApp Business o un servizio SMS.
-- Il calcolo delle tasse è una **stima indicativa**. Coefficiente, imposta e contributi si modificano dalle impostazioni.
+- Il calcolo delle tasse è una **stima indicativa**. Coefficiente, imposta, contributi e quota Enasarco si modificano dalle impostazioni.
 
 ## Prossimi sviluppi
 
